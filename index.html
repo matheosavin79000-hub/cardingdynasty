@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Football Dynasty</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ================= ÉCRAN MOT DE PASSE ================= -->
+  <section id="screen-lock" class="screen active">
+    <div class="center-screen">
+      <div class="auth-box">
+        <div class="badge">FOOTBALL DYNASTY</div>
+        <h1>⚽ Accès manager</h1>
+        <p class="sub">Entrez le mot de passe pour accéder au club.</p>
+        <input type="password" id="lock-input" placeholder="Mot de passe">
+        <div class="error-text" id="lock-error"></div>
+        <button class="btn btn-primary" id="lock-submit">Déverrouiller</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ÉCRAN PROFILS ================= -->
+  <section id="screen-profiles" class="screen">
+    <div class="wrap">
+      <div class="wrap-head">
+        <div class="badge">FOOTBALL DYNASTY</div>
+        <h1>Mes profils</h1>
+        <p>Choisissez un manager existant ou créez-en un nouveau.</p>
+      </div>
+      <div id="profiles-list"></div>
+      <div class="new-profile-box">
+        <h3>Nouveau manager</h3>
+        <div class="row">
+          <input type="text" id="new-profile-name" placeholder="Nom du manager">
+          <button class="btn btn-primary" id="create-profile-btn">Créer</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ÉCRAN CHOIX DU CLUB ================= -->
+  <section id="screen-club" class="screen">
+    <div class="wrap">
+      <div class="wrap-head">
+        <div class="badge">FOOTBALL DYNASTY</div>
+        <h1>Choisissez votre club, <span id="club-manager-name"></span></h1>
+        <p>Ce choix définira votre identité pour toute la saison.</p>
+      </div>
+      <div id="club-grid"></div>
+    </div>
+  </section>
+
+  <!-- ================= APPLICATION PRINCIPALE ================= -->
+  <section id="screen-app" class="screen">
+    <header class="app-header">
+      <div class="club-tag">
+        <span id="hdr-manager">—</span>
+        <span id="hdr-club">Club</span>
+      </div>
+      <div class="stats">
+        <div class="stat-pill" id="hdr-season">Saison 1</div>
+        <div class="stat-pill" id="hdr-week">Semaine 0/20</div>
+        <div class="stat-pill money">💰 <span id="hdr-money">0 €</span></div>
+      </div>
+    </header>
+
+    <main id="view-container"></main>
+
+    <nav class="bottom-nav">
+      <button class="nav-btn active" data-view="home"><span class="ic">🏠</span>Accueil</button>
+      <button class="nav-btn" data-view="squad"><span class="ic">🧩</span>Effectif</button>
+      <button class="nav-btn" data-view="packs"><span class="ic">🎁</span>Packs</button>
+      <button class="nav-btn" data-view="market"><span class="ic">💱</span>Marché</button>
+      <button class="nav-btn" data-view="settings"><span class="ic">⚙️</span>Réglages</button>
+    </nav>
+  </section>
+
+  <div id="toast"></div>
+
+  <script src="data.js"></script>
+  <script src="cards.js"></script>
+  <script src="packs.js"></script>
+  <script src="storage.js"></script>
+  <script src="game.js"></script>
+  <script src="ui.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
